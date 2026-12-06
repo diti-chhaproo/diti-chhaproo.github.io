@@ -35,8 +35,8 @@ export const projects = [
     ],
     artifacts: ['Pre-build activity diagram', 'Pre-build block definition diagram', 'Pre-build context diagram', 'Pre-build requirements diagram'],
     takeaways: [
-      'Real-world CAD assemblies don’t look like synthetic training data: extending the pipeline required deliberate effort.',
-      'Root cause analysis on the false-violation bug revealed a geometric edge case at vertex convergences that wouldn’t have been caught by testing alone.',
+      'Real-world CAD assemblies don\'t look like synthetic training data: extending the pipeline required deliberate effort.',
+      'Root cause analysis on the false-violation bug revealed a geometric edge case at vertex convergences that wouldn\'t have been caught by testing alone.',
       'Manufacturability feedback is most valuable early: the system was designed to integrate at the design stage, not post-tooling.'
     ]
   },
@@ -64,7 +64,7 @@ export const projects = [
     artifacts: ['Thermal architecture graph comparison'],
     takeaways: [
       'Reverse-engineering constraint rules from validation logic was faster and more accurate than defining them from scratch.',
-      'Structural diversity matters as much as feasibility: a pipeline that produces valid but repetitive configurations isn’t useful.',
+      'Structural diversity matters as much as feasibility: a pipeline that produces valid but repetitive configurations isn\'t useful.',
       'Publication-quality research requires a validation harness rigorous enough to catch edge cases across hundreds of trials.'
     ]
   },
@@ -119,7 +119,7 @@ export const projects = [
     ],
     artifacts: ['Automated validation pipeline', 'KPI dashboards', 'Workflow benchmark results', 'SOPs and validation templates'],
     takeaways: [
-      'At 2.4 TB scale, automation isn’t a nice-to-have: manual review was already failing before the project started.',
+      'At 2.4 TB scale, automation isn\'t a nice-to-have: manual review was already failing before the project started.',
       'Benchmarking 6 configurations against multiple metrics revealed non-obvious tradeoffs between throughput and storage.',
       'Standardizing delivery via SOPs and templates compounded the time savings across every subsequent rollout.'
     ]
@@ -139,7 +139,7 @@ export const projects = [
     lead: 'Identified the adoption blockers in a pipeline serving NASA and Boeing, translated stakeholder needs into requirements,',
     emphasis: 'and drove the changes that moved accuracy from 26% to 95%.',
     summary: 'Led 8 engineers across 3 rollout phases, diagnosed low retrieval accuracy as the primary adoption blocker, and defined release KPIs and validation templates that saved 120+ engineering hours per rollout.',
-    problem: 'A pipeline serving NASA and Boeing had low adoption because retrieval accuracy was too unreliable for production use. Stakeholders didn’t have clear requirements, validation was inconsistent, and there was no structured way to track delivery across phases.',
+    problem: 'A pipeline serving NASA and Boeing had low adoption because retrieval accuracy was too unreliable for production use. Stakeholders didn\'t have clear requirements, validation was inconsistent, and there was no structured way to track delivery across phases.',
     approach: [
       ['Identify the blockers', 'Ran stakeholder interviews to identify reliability and review-speed as the core adoption blockers. Translated those needs into requirements and acceptance criteria across 8 engineers, 34 modules, and 3 rollout phases.'],
       ['Drive the fix', 'Diagnosed low retrieval accuracy as the primary blocker and coordinated validation changes across the engineering team. Improved accuracy from 26% to 95% measured against a 44-PR evaluation corpus.'],
@@ -204,38 +204,9 @@ export const projects = [
     ],
     artifacts: ['SolidWorks enclosure prototype', 'Hardware assembly', 'Supplier qualification results', 'User validation report'],
     takeaways: [
-      'Manufacturability constraints on the enclosure revealed fit issues that wouldn’t have surfaced until final assembly.',
+      'Manufacturability constraints on the enclosure revealed fit issues that wouldn\'t have surfaced until final assembly.',
       'Supplier drawing reviews caught 15+ integration issues before release: most of which would have been expensive post-production.',
       '130+ pilot users gave signal that the hardware feedback loop was working correctly before full deployment.'
-    ]
-  },
-  {
-    slug: 'furtados-pm',
-    track: 'product',
-    artwork: 'furtados-workshop.png',
-    noExpand: true,
-    nda: true,
-    title: 'Furtados: MIDI Product PM',
-    subtitle: 'Full product development cycle for a 250K+ user music experience',
-    category: 'Product Management / Hardware',
-    tools: 'User research · User stories · Supplier coordination · Acceptance criteria',
-    role: 'Product Management Intern',
-    timeline: 'Apr 2025 to Aug 2025',
-    context: 'Furtados School of Music',
-    lead: 'Led the full product development cycle from discovery through launch for an embedded MIDI experience serving 250K+ users,',
-    emphasis: 'balancing usability, latency, hardware constraints, and a $14K BOM target across 3 cross-functional teams.',
-    summary: 'Ran discovery with 130+ users, translated findings into 20+ user stories, and partnered with engineering, QA, and 5+ suppliers to close 15+ launch-critical issues before shipping.',
-    problem: 'A 250K+ user product needed to ship on a fixed BOM target and latency constraint, with no prior PM ownership of the full hardware-to-software stack. User feedback loops were slow and integration issues were surfacing late.',
-    approach: [
-      ['Discover the problems', 'Conducted discovery and pilot testing with 130+ users to identify the highest-friction integration and usability issues. Translated findings into 20+ prioritized user stories and design changes.'],
-      ['Drive the roadmap', 'Balanced usability, latency, hardware constraints, and a $14K BOM target across 3 cross-functional teams. Made explicit tradeoff decisions on each constraint as the sole PM.'],
-      ['Close to launch', 'Partnered with engineering, QA, and 5+ suppliers to close 15+ launch-critical integration issues. Defined acceptance criteria and validated release readiness before deployment. Improved feedback accuracy by 35%.']
-    ],
-    artifacts: ['User research synthesis', 'Prioritized user stories', 'Launch acceptance criteria', 'Release validation report'],
-    takeaways: [
-      '130+ pilot users caught feedback loop failures that would have shipped otherwise.',
-      'Making BOM and latency tradeoffs explicit up front prevented scope creep mid-cycle.',
-      'Supplier coordination at the PM level, not just engineering, closed issues 2x faster.'
     ]
   },
   {
@@ -269,39 +240,10 @@ export const projects = [
     ]
   },
   {
-    slug: 'cms-pm',
-    track: 'product',
-    artwork: 'cms-illustration.svg',
-    hideImages: true,
-    thumbnail: 'cms-illustration.svg',
-    nda: true,
-    title: 'CMS Info Systems: Deployment PM',
-    subtitle: 'Defining launch criteria for a 70K-endpoint rollout',
-    category: 'Product Management',
-    tools: 'Data analysis · Acceptance criteria · FMEA',
-    role: 'Product Development Intern',
-    timeline: 'Jun 2024 to Aug 2024',
-    context: 'CMS Info Systems',
-    lead: 'Defined launch acceptance criteria for a 70K-endpoint deployment,',
-    emphasis: 'balancing detection performance against user friction to select the right threshold.',
-    summary: 'Scoped acceptance criteria, made the accuracy vs. false-positive-rate tradeoff decision, and produced documentation supporting the production rollout decision.',
-    problem: 'A 70K-endpoint automated inspection system needed clear launch criteria: but “good enough” accuracy wasn’t defined. The risk of setting it too high was delayed deployment; too low was user friction from false positives.',
-    approach: [
-      ['Define the tradeoff', 'Scoped launch acceptance criteria by mapping the accuracy vs. false-positive-rate tradeoff against actual user impact. Made the explicit decision to prioritize accuracy at 98% with a 3.8% FPR.'],
-      ['Validate the decision', 'Ran structured data analysis to confirm the threshold held across variable operating conditions on edge hardware. Produced documentation supporting the rollout decision.'],
-      ['Ship with confidence', 'Supported the production rollout decision with evidence-backed documentation confirming readiness across the full 70K-endpoint deployment.']
-    ],
-    artifacts: ['Launch acceptance criteria', 'Threshold analysis', 'Rollout readiness documentation'],
-    takeaways: [
-      'Acceptance criteria without a defined tradeoff framework aren’t criteria: they’re just aspirations.',
-      'The user friction cost of a false positive was higher than the accuracy cost of a true negative.',
-      'Evidence-backed documentation was what made the rollout decision feel safe, not just the number.'
-    ]
-  },
-  {
     slug: 'revamp',
     track: 'product',
-    artwork: 'revamp',
+    artwork: 'revamp-team.webp',
+    thumbnail: 'revamp-team.webp',
     title: 'Revamp',
     subtitle: 'Agentic AI consulting lab at UIUC',
     category: 'Product Leadership / AI',
@@ -321,7 +263,7 @@ export const projects = [
     artifacts: ['Operating model', 'Client delivery infrastructure', 'KPI tracking system'],
     takeaways: [
       'The operating model was the product: without it, quality would have degraded as we scaled.',
-      '30+ discovery calls taught me that ambiguous client problems aren’t unique: most compress into a small set of failure modes.',
+      '30+ discovery calls taught me that ambiguous client problems aren\'t unique: most compress into a small set of failure modes.',
       'A 33% cycle time reduction came from reducing handoff friction, not from working faster.'
     ]
   },
