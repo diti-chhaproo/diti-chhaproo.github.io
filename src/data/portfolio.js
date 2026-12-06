@@ -153,9 +153,38 @@ export const projects = [
     ]
   },
   {
+    slug: 'baja-ar',
+    track: 'engineer',
+    artwork: 'baja-presentation.webp',
+    visuals: ['baja-presentation.webp', 'baja-slide-research.png', 'baja-slide-poc.png', 'baja-slide-future.png'],
+    title: 'Baja SAE: AR Frame Inspector',
+    subtitle: 'Augmented reality CAD overlay for physical frame inspection',
+    category: 'AR / Systems Engineering',
+    tools: 'Unity · Vuforia · Creo · C#',
+    role: 'Systems Engineer',
+    timeline: 'Fall 2025',
+    context: 'UIUC Baja SAE',
+    lead: 'An augmented reality tool that overlays a Creo CAD wireframe model onto the physical Baja SAE frame in real time,',
+    emphasis: 'letting engineers walk around the build and catch deviation from design before it becomes rework.',
+    summary: 'Built and validated an AR inspection workflow using Unity and Vuforia to anchor a 3D CAD model to a physical object via image tracking, with a Cards Against Humanity box as a proof of concept ahead of full frame deployment.',
+    problem: 'Verifying that a physical Baja SAE frame matches its CAD model requires repeated manual measurements and mental stitching across drawings. The challenge was giving a live, spatially registered view of the design directly on the physical structure.',
+    approach: [
+      ['Pick the stack', 'Evaluated photogrammetry, Creo AR Share, Apple AR, and Unity+Vuforia. Unity won for its marker support, custom measurement capability, and no upfront cost — the right fit for a collegiate team doing real inspection work.'],
+      ['Build the proof of concept', 'Used a Cards Against Humanity box as the first target: cheap, rigid, and covered in printed text Vuforia could track reliably. Exported the box model from Creo as STL, imported into Unity at 0.0254 scale (inches to meters), and parented it to a Vuforia image target set to the actual face width.'],
+      ['Plan for the frame', 'Next step is 2–4 larger markers placed around the physical Baja frame, each correcting the others\' drift. The goal: tracking that holds as the camera moves and measurement overlays that show deviation in millimeters, validated against a physical frame build.']
+    ],
+    artifacts: ['Presenting the proof of concept', 'Research: how we landed on Unity', 'Proof of concept: Cards Against Humanity box', 'Future use: toward a real frame'],
+    takeaways: [
+      'Stack selection matters: Apple AR and Creo AR Share were fast to try and immediately ruled out for lacking the measurement and customization hooks the inspection use case needed.',
+      'The CAH box was a deliberate choice — size, rigidity, and text density all made it a better tracking target than a blank marker.',
+      'Tracking degrades with camera distance and angle: multiple markers around the frame, each correcting drift, is the right path to robustness on a full-scale structure.'
+    ]
+  },
+  {
     slug: 'furtados-eng',
     track: 'engineer',
     artwork: 'furtados-workshop.png',
+    noExpand: true,
     nda: true,
     title: 'Furtados: Embedded MIDI Hardware',
     subtitle: 'Design-to-production integration for a 250K+ user music product',
@@ -184,6 +213,7 @@ export const projects = [
     slug: 'furtados-pm',
     track: 'product',
     artwork: 'furtados-workshop.png',
+    noExpand: true,
     nda: true,
     title: 'Furtados: MIDI Product PM',
     subtitle: 'Full product development cycle for a 250K+ user music experience',
