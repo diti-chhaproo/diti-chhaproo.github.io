@@ -270,10 +270,10 @@ export const projects = [
   {
     slug: 'stealth-startup',
     nda: true,
-    hideImages: true,
-    thumbnail: 'stealth-illustration.svg',
     track: 'product',
-    artwork: 'stealth-illustration.svg',
+    thumbnail: 'stealth-miro-6.webp',
+    artwork: 'stealth-miro-6.webp',
+    visuals: ['stealth-miro-6.webp', 'stealth-miro-7.webp', 'stealth-miro-8.webp', 'stealth-miro-9.webp'],
     title: 'San Francisco - Stealth Startup',
     subtitle: 'LLM orchestrator agent for small businesses',
     category: 'Product Management / AI',
@@ -290,7 +290,7 @@ export const projects = [
       ['Prioritize and ship', 'Defined MVP scope for the integration redesign, wrote user stories and PRD, and ran sprint planning with engineering. Tracked the redesign through to production.'],
       ['Measure the outcome', 'Ran quantitative analysis on feature performance across 150+ beta users. Activation went from 52% to 74%, time-to-first-value dropped from 12 min to 4 min, agent task success improved from 72% to 93%, and 4-week retention went from 34% to 52%.']
     ],
-    artifacts: ['User research synthesis', 'PRD and user stories', 'Post-launch metrics dashboard'],
+    artifacts: ['Delivery channel trade-off analysis', 'Backend architecture diagram', 'Persona x interface mapping', 'Competitor landscape by channel'],
     takeaways: [
       '50 interviews were enough to identify the highest-leverage problem: more would have been diminishing returns.',
       'Time-to-first-value was the leading indicator that predicted retention: fixing it moved both.',
