@@ -13,31 +13,32 @@ export const tracks = {
 
 export const projects = [
   {
-    slug: 'manuloop',
+    slug: 'baja-ar',
     track: 'engineer',
-    artwork: 'manuloop-dashboard.png',
-    visuals: ['manuloop-dashboard.png', 'manuloop-workflow.png', 'manuloop-block-definition.png', 'manuloop-context.png', 'manuloop-requirements.png'],
-    title: 'ManuLoop',
-    subtitle: 'Closed-loop DFM analysis for manufactured parts',
-    category: 'Manufacturing / AI',
-    tools: 'Python · SolidWorks · ML · NADCA',
-    role: 'Solo engineer',
-    timeline: 'Apr 2026 to Jul 2026',
-    context: 'Solo capstone project',
-    lead: 'A system that automatically flags manufacturability violations in CAD models,',
-    emphasis: 'closing the loop between design and production before tooling is committed.',
-    summary: 'ML classification pipeline trained on 59,600 CAD models to identify machining features and check die-casting manufacturability constraints automatically.',
-    problem: 'Manufacturability reviews are manual, slow, and often happen too late: after tooling decisions have already been made. The challenge was building a system that could flag violations directly from raw CAD geometry, without human review.',
+    artwork: 'baja-presentation.webp',
+    visuals: ['baja-presentation.webp', 'baja-slide-research.png', 'baja-slide-poc.png', 'baja-slide-future.png'],
+    video: '/assets/videos/baja-poc.mp4',
+    title: 'Baja SAE: AR Frame Inspector',
+    subtitle: 'Augmented reality CAD overlay for physical frame inspection',
+    category: 'AR / Systems Engineering',
+    tools: 'Unity · Vuforia · Creo · C#',
+    role: 'Systems Engineer',
+    timeline: 'Fall 2025',
+    context: 'UIUC Baja SAE',
+    lead: 'An augmented reality tool that overlays a Creo CAD wireframe model onto the physical Baja SAE frame in real time,',
+    emphasis: 'letting engineers walk around the build and catch deviation from design before it becomes rework.',
+    summary: 'Built and validated an AR inspection workflow using Unity and Vuforia to anchor a 3D CAD model to a physical object via image tracking, with a Cards Against Humanity box as a proof of concept ahead of full frame deployment.',
+    problem: 'Verifying that a physical Baja SAE frame matches its CAD model requires repeated manual measurements and mental stitching across drawings. The challenge was giving a live, spatially registered view of the design directly on the physical structure.',
     approach: [
-      ['Train the classifier', 'Trained an ML model on 59,600 B-rep CAD models across 25 machining feature classes, achieving 99.24% test accuracy. Extended to handle real-world multi-body STEP assemblies beyond synthetic training data.'],
-      ['Encode the constraints', 'Encoded NADCA Publication 402 manufacturability constraints as geometric DFM checks against the classified geometry. Resolved a false-violation bug at vertex convergences via root cause analysis.'],
-      ['Validate end-to-end', 'Validated the full pipeline against real GrabCAD production parts to confirm generalization beyond training data. Documented findings for engineering handoff.']
+      ['Pick the stack', 'Evaluated photogrammetry, Creo AR Share, Apple AR, and Unity+Vuforia. Unity won for its marker support, custom measurement capability, and no upfront cost — the right fit for a collegiate team doing real inspection work.'],
+      ['Build the proof of concept', 'Used a Cards Against Humanity box as the first target: cheap, rigid, and covered in printed text Vuforia could track reliably. Exported the box model from Creo as STL, imported into Unity at 0.0254 scale (inches to meters), and parented it to a Vuforia image target set to the actual face width.'],
+      ['Plan for the frame', 'Next step is 2–4 larger markers placed around the physical Baja frame, each correcting the others\' drift. The goal: tracking that holds as the camera moves and measurement overlays that show deviation in millimeters, validated against a physical frame build.']
     ],
-    artifacts: ['Pre-build activity diagram', 'Pre-build block definition diagram', 'Pre-build context diagram', 'Pre-build requirements diagram'],
+    artifacts: ['Presenting the proof of concept', 'Research: how we landed on Unity', 'Proof of concept: Cards Against Humanity box', 'Future use: toward a real frame'],
     takeaways: [
-      'Real-world CAD assemblies don\'t look like synthetic training data: extending the pipeline required deliberate effort.',
-      'Root cause analysis on the false-violation bug revealed a geometric edge case at vertex convergences that wouldn\'t have been caught by testing alone.',
-      'Manufacturability feedback is most valuable early: the system was designed to integrate at the design stage, not post-tooling.'
+      'Stack selection matters: Apple AR and Creo AR Share were fast to try and immediately ruled out for lacking the measurement and customization hooks the inspection use case needed.',
+      'The CAH box was a deliberate choice — size, rigidity, and text density all made it a better tracking target than a blank marker.',
+      'Tracking degrades with camera distance and angle: multiple markers around the frame, each correcting drift, is the right path to robustness on a full-scale structure.'
     ]
   },
   {
@@ -69,6 +70,34 @@ export const projects = [
     ]
   },
   {
+    slug: 'manuloop',
+    track: 'engineer',
+    artwork: 'manuloop-dashboard.png',
+    visuals: ['manuloop-dashboard.png', 'manuloop-workflow.png', 'manuloop-block-definition.png', 'manuloop-context.png', 'manuloop-requirements.png'],
+    title: 'ManuLoop',
+    subtitle: 'Closed-loop DFM analysis for manufactured parts',
+    category: 'Manufacturing / AI',
+    tools: 'Python · SolidWorks · ML · NADCA',
+    role: 'Solo engineer',
+    timeline: 'Apr 2026 to Jul 2026',
+    context: 'Solo capstone project',
+    lead: 'A system that automatically flags manufacturability violations in CAD models,',
+    emphasis: 'closing the loop between design and production before tooling is committed.',
+    summary: 'ML classification pipeline trained on 59,600 CAD models to identify machining features and check die-casting manufacturability constraints automatically.',
+    problem: 'Manufacturability reviews are manual, slow, and often happen too late: after tooling decisions have already been made. The challenge was building a system that could flag violations directly from raw CAD geometry, without human review.',
+    approach: [
+      ['Train the classifier', 'Trained an ML model on 59,600 B-rep CAD models across 25 machining feature classes, achieving 99.24% test accuracy. Extended to handle real-world multi-body STEP assemblies beyond synthetic training data.'],
+      ['Encode the constraints', 'Encoded NADCA Publication 402 manufacturability constraints as geometric DFM checks against the classified geometry. Resolved a false-violation bug at vertex convergences via root cause analysis.'],
+      ['Validate end-to-end', 'Validated the full pipeline against real GrabCAD production parts to confirm generalization beyond training data. Documented findings for engineering handoff.']
+    ],
+    artifacts: ['Pre-build activity diagram', 'Pre-build block definition diagram', 'Pre-build context diagram', 'Pre-build requirements diagram'],
+    takeaways: [
+      'Real-world CAD assemblies don\'t look like synthetic training data: extending the pipeline required deliberate effort.',
+      'Root cause analysis on the false-violation bug revealed a geometric edge case at vertex convergences that wouldn\'t have been caught by testing alone.',
+      'Manufacturability feedback is most valuable early: the system was designed to integrate at the design stage, not post-tooling.'
+    ]
+  },
+  {
     slug: 'awms',
     track: 'engineer',
     artwork: 'whole belt.png',
@@ -97,96 +126,12 @@ export const projects = [
     ]
   },
   {
-    slug: 'hdf-group-eng',
-    track: 'engineer',
-    artwork: 'hdf-architecture.png',
-    nda: true,
-    title: 'HDF Group: Validation Pipeline',
-    subtitle: 'Manufacturing data traceability and process validation at scale',
-    category: 'Systems Engineering / Data',
-    tools: 'Python · HDF5 · SQL · Dashboards',
-    role: 'Product Engineer Intern',
-    timeline: 'Mar 2026 to Aug 2026',
-    context: 'HDF Group, serving NASA and Boeing',
-    lead: 'A verification-gated data pipeline built to catch process variation and defects across 180K+ manufacturing records,',
-    emphasis: 'replacing manual review with automated traceability across 34 modules.',
-    summary: 'Led an 8-engineer team to analyze 2.4 TB of manufacturing data, build automated validation checks, and benchmark 6 workflow configurations: reducing cycle time by 42% and saving 120 engineering hours per rollout.',
-    problem: 'Manufacturing and inspection records for NASA and Boeing were growing faster than manual review could handle. Process variation and recurring defect patterns were going undetected until late in the workflow, increasing rework cost and rollout risk.',
-    approach: [
-      ['Analyze the data', 'Analyzed 180K+ manufacturing and inspection records across 2.4 TB of HDF5 data to identify process variation and recurring defect patterns, supporting root-cause investigations across production workflows.'],
-      ['Automate validation', 'Developed automated traceability and process-validation checks across 75K+ records, increasing validation coverage from 68% to 96% and reducing manual review effort significantly.'],
-      ['Benchmark and document', 'Benchmarked 6 manufacturing-data workflow configurations against throughput, latency, storage utilization, and failure rate. Reduced engineering analysis cycle time by 42% and storage requirements by 31%. Created SOPs, KPI dashboards, and validation templates standardizing delivery across 3 rollout phases.']
-    ],
-    artifacts: ['Automated validation pipeline', 'KPI dashboards', 'Workflow benchmark results', 'SOPs and validation templates'],
-    takeaways: [
-      'At 2.4 TB scale, automation isn\'t a nice-to-have: manual review was already failing before the project started.',
-      'Benchmarking 6 configurations against multiple metrics revealed non-obvious tradeoffs between throughput and storage.',
-      'Standardizing delivery via SOPs and templates compounded the time savings across every subsequent rollout.'
-    ]
-  },
-  {
-    slug: 'hdf-group-pm',
-    track: 'product',
-    artwork: 'hdf-architecture.png',
-    nda: true,
-    title: 'HDF Group: Pipeline PM',
-    subtitle: 'Driving adoption for a NASA and Boeing validation pipeline',
-    category: 'Product Management / Data',
-    tools: 'Python · Dashboards · SOPs · KPI tracking',
-    role: 'Product Engineer Intern',
-    timeline: 'Mar 2026 to Aug 2026',
-    context: 'HDF Group, serving NASA and Boeing',
-    lead: 'Identified the adoption blockers in a pipeline serving NASA and Boeing, translated stakeholder needs into requirements,',
-    emphasis: 'and drove the changes that moved accuracy from 26% to 95%.',
-    summary: 'Led 8 engineers across 3 rollout phases, diagnosed low retrieval accuracy as the primary adoption blocker, and defined release KPIs and validation templates that saved 120+ engineering hours per rollout.',
-    problem: 'A pipeline serving NASA and Boeing had low adoption because retrieval accuracy was too unreliable for production use. Stakeholders didn\'t have clear requirements, validation was inconsistent, and there was no structured way to track delivery across phases.',
-    approach: [
-      ['Identify the blockers', 'Ran stakeholder interviews to identify reliability and review-speed as the core adoption blockers. Translated those needs into requirements and acceptance criteria across 8 engineers, 34 modules, and 3 rollout phases.'],
-      ['Drive the fix', 'Diagnosed low retrieval accuracy as the primary blocker and coordinated validation changes across the engineering team. Improved accuracy from 26% to 95% measured against a 44-PR evaluation corpus.'],
-      ['Standardize delivery', 'Defined release KPIs, built dashboards and SOPs, and created validation templates that standardized delivery across all 3 phases and saved 120+ engineering hours per rollout.']
-    ],
-    artifacts: ['Requirements and acceptance criteria', 'KPI dashboards', 'SOPs and validation templates'],
-    takeaways: [
-      'Low adoption was a product problem masquerading as a technical one: the accuracy issue was known but unacted on until it was framed as a blocker.',
-      'Measuring accuracy against a fixed evaluation corpus gave the team an objective target, not just a feel.',
-      'Standardized delivery templates created compounding returns: each rollout cost less than the one before.'
-    ]
-  },
-  {
-    slug: 'baja-ar',
-    track: 'engineer',
-    artwork: 'baja-presentation.webp',
-    visuals: ['baja-presentation.webp', 'baja-slide-research.png', 'baja-slide-poc.png', 'baja-slide-future.png'],
-    video: '/assets/videos/baja-poc.mp4',
-    title: 'Baja SAE: AR Frame Inspector',
-    subtitle: 'Augmented reality CAD overlay for physical frame inspection',
-    category: 'AR / Systems Engineering',
-    tools: 'Unity · Vuforia · Creo · C#',
-    role: 'Systems Engineer',
-    timeline: 'Fall 2025',
-    context: 'UIUC Baja SAE',
-    lead: 'An augmented reality tool that overlays a Creo CAD wireframe model onto the physical Baja SAE frame in real time,',
-    emphasis: 'letting engineers walk around the build and catch deviation from design before it becomes rework.',
-    summary: 'Built and validated an AR inspection workflow using Unity and Vuforia to anchor a 3D CAD model to a physical object via image tracking, with a Cards Against Humanity box as a proof of concept ahead of full frame deployment.',
-    problem: 'Verifying that a physical Baja SAE frame matches its CAD model requires repeated manual measurements and mental stitching across drawings. The challenge was giving a live, spatially registered view of the design directly on the physical structure.',
-    approach: [
-      ['Pick the stack', 'Evaluated photogrammetry, Creo AR Share, Apple AR, and Unity+Vuforia. Unity won for its marker support, custom measurement capability, and no upfront cost — the right fit for a collegiate team doing real inspection work.'],
-      ['Build the proof of concept', 'Used a Cards Against Humanity box as the first target: cheap, rigid, and covered in printed text Vuforia could track reliably. Exported the box model from Creo as STL, imported into Unity at 0.0254 scale (inches to meters), and parented it to a Vuforia image target set to the actual face width.'],
-      ['Plan for the frame', 'Next step is 2–4 larger markers placed around the physical Baja frame, each correcting the others\' drift. The goal: tracking that holds as the camera moves and measurement overlays that show deviation in millimeters, validated against a physical frame build.']
-    ],
-    artifacts: ['Presenting the proof of concept', 'Research: how we landed on Unity', 'Proof of concept: Cards Against Humanity box', 'Future use: toward a real frame'],
-    takeaways: [
-      'Stack selection matters: Apple AR and Creo AR Share were fast to try and immediately ruled out for lacking the measurement and customization hooks the inspection use case needed.',
-      'The CAH box was a deliberate choice — size, rigidity, and text density all made it a better tracking target than a blank marker.',
-      'Tracking degrades with camera distance and angle: multiple markers around the frame, each correcting drift, is the right path to robustness on a full-scale structure.'
-    ]
-  },
-  {
     slug: 'furtados-eng',
     track: 'engineer',
-    artwork: 'furtados-workshop.png',
+    artwork: 'furtados-lab.webp',
     noExpand: true,
     nda: true,
+    noNdaMessage: true,
     title: 'Furtados: Embedded MIDI Hardware',
     subtitle: 'Design-to-production integration for a 250K+ user music product',
     category: 'Systems Engineering / Hardware',
@@ -217,6 +162,7 @@ export const projects = [
     hideImages: true,
     thumbnail: 'cms-illustration.svg',
     nda: true,
+    noNdaMessage: true,
     title: 'CMS Info Systems: Inspection System',
     subtitle: 'Field-scale deployment validation across 70K endpoints',
     category: 'Systems Engineering',
@@ -227,7 +173,7 @@ export const projects = [
     lead: 'Validated field-scale deployment of an automated inspection system across 70K endpoints,',
     emphasis: 'achieving 98% accuracy at 3.8% FPR on edge hardware.',
     summary: 'Applied FMEA to define failure modes, calibrated detection threshold logic through structured data analysis, and produced documentation confirming deployment readiness across variable operating conditions.',
-    problem: 'An automated inspection system needed to be deployed across 70K endpoints with variable operating conditions. The challenge was confirming readiness without being able to test every environment: and defining what “good enough” accuracy actually meant.',
+    problem: 'An automated inspection system needed to be deployed across 70K endpoints with variable operating conditions. The challenge was confirming readiness without being able to test every environment: and defining what "good enough" accuracy actually meant.',
     approach: [
       ['Define failure modes', 'Applied FMEA to systematically identify failure modes across the deployment environment and confirm readiness criteria before calibration began.'],
       ['Calibrate the threshold', 'Ran structured data analysis to calibrate detection threshold logic, balancing accuracy against false positive rate. Selected a threshold achieving 98% accuracy at 3.8% FPR on Jetson Nano edge hardware.'],
@@ -238,6 +184,63 @@ export const projects = [
       'FMEA before calibration ensured the right failure modes were being measured, not just the convenient ones.',
       'The accuracy/FPR tradeoff required an explicit decision: there was no threshold that optimized both.',
       'Deployment documentation at scale requires structure, not just results: the format mattered as much as the findings.'
+    ]
+  },
+  {
+    slug: 'ai-nexus',
+    track: 'product',
+    artwork: 'mia-scan.png',
+    thumbnail: 'mia-scan.png',
+    visuals: ['mia-scan.png', 'mia-support.png', 'mia-ideation.png'],
+    title: 'Mia Health: Maternal App Redesign',
+    subtitle: 'Redesigning the maternal care experience for a 0–1 health tech product',
+    category: 'Product Management / Health Tech',
+    tools: 'User research · Wireframing · Figma · Usability testing',
+    role: 'Product Management Intern',
+    timeline: 'Summer 2025',
+    context: 'AI Nexus Healthcare',
+    lead: 'Led the full PM cycle for a maternal health app redesign at a health tech startup,',
+    emphasis: 'turning fragmented onboarding and disconnected health tracking into a connected care experience.',
+    summary: 'Owned product strategy and redesign for Mia, a maternal health app: ran user research, identified the highest-friction flows, wireframed new experiences from ideation through working prototype.',
+    problem: 'Mia\'s app had high drop-off during onboarding and low engagement with its core health tracking and provider connection features. Users weren\'t completing setup and weren\'t returning. The challenge was identifying what was actually getting in the way — and redesigning around it.',
+    approach: [
+      ['Research the users', 'Ran structured interviews with pregnant users and new mothers to map where and why they were dropping off. Identified onboarding friction and lack of visible provider connection as the two highest-impact pain points in the funnel.'],
+      ['Redesign the core flows', 'Wireframed and iterated on the onboarding, health scan completion, and provider connection flows. Used low-fidelity sketches to test structural decisions early, keeping design grounded in what users actually needed before moving to higher fidelity.'],
+      ['Validate and hand off', 'Built redesigned flows into a working prototype and conducted usability testing. Iterated based on session findings and prepared a version ready for engineering handoff with documented requirements and acceptance criteria.']
+    ],
+    artifacts: ['Health scan completion flow', 'Provider and support connection screen', 'Early ideation and wireframes'],
+    takeaways: [
+      'Onboarding friction was the root cause of low engagement: users who didn\'t complete setup never returned to use the core features.',
+      'Low-fidelity wireframes surfaced structural problems early and cheaply — several layouts that felt right on paper failed immediately with real users.',
+      'Provider connection was the feature users most wanted and least knew existed: surfacing it earlier in the flow changed the whole perceived value of the app.'
+    ]
+  },
+  {
+    slug: 'hdf-group-pm',
+    track: 'product',
+    artwork: 'hdf-architecture.png',
+    nda: true,
+    title: 'HDF Group: Pipeline PM',
+    subtitle: 'Driving adoption for a NASA and Boeing validation pipeline',
+    category: 'Product Management / Data',
+    tools: 'Python · Dashboards · SOPs · KPI tracking',
+    role: 'Product Engineer Intern',
+    timeline: 'Mar 2026 to Aug 2026',
+    context: 'HDF Group, serving NASA and Boeing',
+    lead: 'Identified the adoption blockers in a pipeline serving NASA and Boeing, translated stakeholder needs into requirements,',
+    emphasis: 'and drove the changes that moved accuracy from 26% to 95%.',
+    summary: 'Led 8 engineers across 3 rollout phases, diagnosed low retrieval accuracy as the primary adoption blocker, and defined release KPIs and validation templates that saved 120+ engineering hours per rollout.',
+    problem: 'A pipeline serving NASA and Boeing had low adoption because retrieval accuracy was too unreliable for production use. Stakeholders didn\'t have clear requirements, validation was inconsistent, and there was no structured way to track delivery across phases.',
+    approach: [
+      ['Identify the blockers', 'Ran stakeholder interviews to identify reliability and review-speed as the core adoption blockers. Translated those needs into requirements and acceptance criteria across 8 engineers, 34 modules, and 3 rollout phases.'],
+      ['Drive the fix', 'Diagnosed low retrieval accuracy as the primary blocker and coordinated validation changes across the engineering team. Improved accuracy from 26% to 95% measured against a 44-PR evaluation corpus.'],
+      ['Standardize delivery', 'Defined release KPIs, built dashboards and SOPs, and created validation templates that standardized delivery across all 3 phases and saved 120+ engineering hours per rollout.']
+    ],
+    artifacts: ['Requirements and acceptance criteria', 'KPI dashboards', 'SOPs and validation templates'],
+    takeaways: [
+      'Low adoption was a product problem masquerading as a technical one: the accuracy issue was known but unacted on until it was framed as a blocker.',
+      'Measuring accuracy against a fixed evaluation corpus gave the team an objective target, not just a feel.',
+      'Standardized delivery templates created compounding returns: each rollout cost less than the one before.'
     ]
   },
   {
