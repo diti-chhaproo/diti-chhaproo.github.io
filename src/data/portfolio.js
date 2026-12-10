@@ -157,6 +157,7 @@ export const projects = [
     track: 'engineer',
     artwork: 'baja-presentation.webp',
     visuals: ['baja-presentation.webp', 'baja-slide-research.png', 'baja-slide-poc.png', 'baja-slide-future.png'],
+    video: '/assets/videos/baja-poc.mp4',
     title: 'Baja SAE: AR Frame Inspector',
     subtitle: 'Augmented reality CAD overlay for physical frame inspection',
     category: 'AR / Systems Engineering',
